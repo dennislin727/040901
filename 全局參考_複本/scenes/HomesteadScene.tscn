@@ -1,0 +1,374 @@
+[gd_scene load_steps=10 format=3 uid="uid://b3f5pb6r6k5q0"]
+
+[ext_resource type="Script" path="res://scripts/HomesteadScene.gd" id="1_0w1n5"]
+[ext_resource type="Script" path="res://scripts/FarmGrid.gd" id="2_q2x7h"]
+[ext_resource type="Script" path="res://scripts/ShopManager.gd" id="3_7e6nt"]
+[ext_resource type="Script" path="res://scripts/BuffSystem.gd" id="4_4eym0"]
+[ext_resource type="Script" path="res://scripts/PetInteractionController.gd" id="5_3d6qw"]
+[ext_resource type="Script" path="res://scripts/evolution/EvolutionManager.gd" id="6_evo_mgr"]
+[ext_resource type="Script" path="res://scripts/evolution/SpecialEvolutionChecker.gd" id="7_evo_checker"]
+[ext_resource type="Script" path="res://scripts/evolution/StarUpgradeUI.gd" id="8_evo_ui"]
+[ext_resource type="PackedScene" path="res://scenes/EvolutionRitualScene.tscn" id="9_evo_ritual"]
+
+[node name="HomesteadScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0w1n5")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Title" type="Label" parent="TopBar/MarginContainer"]
+layout_mode = 2
+text = "家園"
+
+[node name="PetArea" type="Node2D" parent="."]
+position = Vector2(180, 130)
+
+[node name="Pet_1" type="AnimatedSprite2D" parent="PetArea"]
+position = Vector2(-80, 0)
+
+[node name="Pet_2" type="AnimatedSprite2D" parent="PetArea"]
+position = Vector2(0, 0)
+
+[node name="Pet_3" type="AnimatedSprite2D" parent="PetArea"]
+position = Vector2(80, 0)
+
+[node name="Pet_4" type="AnimatedSprite2D" parent="PetArea"]
+position = Vector2(120, 8)
+
+[node name="Pet_5" type="AnimatedSprite2D" parent="PetArea"]
+position = Vector2(-120, 8)
+
+[node name="PetMoreBtn" type="Button" parent="PetArea"]
+unique_name_in_owner = true
+offset_left = -32.0
+offset_top = 36.0
+offset_right = 40.0
+offset_bottom = 64.0
+focus_mode = 0
+text = ""
+
+[node name="PetInteractionController" type="Node2D" parent="."]
+script = ExtResource("5_3d6qw")
+pet_container_path = NodePath("../PetArea")
+
+[node name="FarmPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 200.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FarmMargin" type="MarginContainer" parent="FarmPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="FarmGrid" type="Control" parent="FarmPanel/FarmMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_q2x7h")
+
+[node name="Grid" type="GridContainer" parent="FarmPanel/FarmMargin/FarmGrid"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4
+
+[node name="BottomBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BottomMargin" type="MarginContainer" parent="BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="BottomLayout" type="VBoxContainer" parent="BottomBar/BottomMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SeedButtons" type="HBoxContainer" parent="BottomBar/BottomMargin/BottomLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SeedIceBtn" type="Button" parent="BottomBar/BottomMargin/BottomLayout/SeedButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "結冰黃花種"
+
+[node name="SeedHoneyBtn" type="Button" parent="BottomBar/BottomMargin/BottomLayout/SeedButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "蜂蜜花種"
+
+[node name="HarvestBtn" type="Button" parent="BottomBar/BottomMargin/BottomLayout/SeedButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "收割成熟"
+
+[node name="ShopButtons" type="HBoxContainer" parent="BottomBar/BottomMargin/BottomLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DessertShopBtn" type="Button" parent="BottomBar/BottomMargin/BottomLayout/ShopButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "甜點店"
+
+[node name="FlowerShopBtn" type="Button" parent="BottomBar/BottomMargin/BottomLayout/ShopButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "花店"
+
+[node name="BlacksmithBtn" type="Button" parent="BottomBar/BottomMargin/BottomLayout/ShopButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "鐵匠鋪"
+
+[node name="RecipeRow" type="HBoxContainer" parent="BottomBar/BottomMargin/BottomLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RecipeList" type="ItemList" parent="BottomBar/BottomMargin/BottomLayout/RecipeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 66)
+layout_mode = 2
+
+[node name="CraftBtn" type="Button" parent="BottomBar/BottomMargin/BottomLayout/RecipeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 66)
+layout_mode = 2
+text = "製作"
+
+[node name="RecipeDetailLabel" type="RichTextLabel" parent="BottomBar/BottomMargin/BottomLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="HintLabel" type="Label" parent="BottomBar/BottomMargin/BottomLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "選種子後可拖曳灑種，切換店鋪可製作。"
+autowrap_mode = 2
+
+[node name="ShopManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_7e6nt")
+
+[node name="BuffSystem" type="Node" parent="."]
+script = ExtResource("4_4eym0")
+
+[node name="EvolutionRitualLayer" parent="." instance=ExtResource("9_evo_ritual")]
+visible = false
+layout_mode = 1
+offset_right = 360.0
+offset_bottom = 640.0
+
+[node name="SpecialEvolutionChecker" type="Node" parent="."]
+script = ExtResource("7_evo_checker")
+special_evolution_rules = [{
+"from_form_id": "pet_water_001",
+"required_amount": 1,
+"required_item_id": "blacksmith_ring",
+"to_form_id": "pet_wood_001"
+}]
+
+[node name="EvolutionManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6_evo_mgr")
+special_checker_path = NodePath("../SpecialEvolutionChecker")
+ritual_controller_path = NodePath("../EvolutionRitualLayer")
+form_resource_map = {
+"pet_fire_001": "res://data/pets/pet_fire_001.tres",
+"pet_water_001": "res://data/pets/pet_water_001.tres",
+"pet_wood_001": "res://data/pets/pet_wood_001.tres"
+}
+
+[node name="StarUpgradePanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 50.0
+offset_right = 356.0
+offset_bottom = 196.0
+script = ExtResource("8_evo_ui")
+evolution_manager_path = NodePath("../EvolutionManager")
+
+[node name="Margin" type="MarginContainer" parent="StarUpgradePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="StarUpgradePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="StarUpgradePanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "寵物"
+
+[node name="StarLabel" type="Label" parent="StarUpgradePanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "星級：-"
+
+[node name="EssenceLabel" type="Label" parent="StarUpgradePanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "精華：-"
+
+[node name="StarProgress" type="ProgressBar" parent="StarUpgradePanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 10.0
+value = 0.0
+show_percentage = false
+
+[node name="Buttons" type="HBoxContainer" parent="StarUpgradePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="UpgradeButton" type="Button" parent="StarUpgradePanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "升星"
+
+[node name="EvolveButton" type="Button" parent="StarUpgradePanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "進化"
+
+[node name="ShopPopup" type="PopupPanel" parent="."]
+unique_name_in_owner = true
+initial_position = 1
+size = Vector2i(328, 300)
+z_index = 20
+
+[node name="PopupMargin" type="MarginContainer" parent="ShopPopup"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PopupLayout" type="VBoxContainer" parent="ShopPopup/PopupMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PopupTopRow" type="HBoxContainer" parent="ShopPopup/PopupMargin/PopupLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PopupTitle" type="Label" parent="ShopPopup/PopupMargin/PopupLayout/PopupTopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "店鋪"
+
+[node name="PopupCloseBtn" type="Button" parent="ShopPopup/PopupMargin/PopupLayout/PopupTopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "關閉"
+
+[node name="PopupTabs" type="HBoxContainer" parent="ShopPopup/PopupMargin/PopupLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PopupDessertBtn" type="Button" parent="ShopPopup/PopupMargin/PopupLayout/PopupTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "甜點店"
+
+[node name="PopupFlowerBtn" type="Button" parent="ShopPopup/PopupMargin/PopupLayout/PopupTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "花店"
+
+[node name="PopupBlacksmithBtn" type="Button" parent="ShopPopup/PopupMargin/PopupLayout/PopupTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "鐵匠鋪"
+
+[node name="PopupRecipeRow" type="HBoxContainer" parent="ShopPopup/PopupMargin/PopupLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PopupRecipeList" type="ItemList" parent="ShopPopup/PopupMargin/PopupLayout/PopupRecipeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 120)
+layout_mode = 2
+
+[node name="PopupCraftBtn" type="Button" parent="ShopPopup/PopupMargin/PopupLayout/PopupRecipeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 120)
+layout_mode = 2
+text = "製作"
+
+[node name="PopupRecipeDetail" type="RichTextLabel" parent="ShopPopup/PopupMargin/PopupLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ShopDimmer" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 0)
+
+[node name="PopupFeedbackLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 252.0
+offset_right = 168.0
+offset_bottom = 276.0
+modulate = Color(0.7, 1, 0.7, 0)
+text = ""
+z_index = 30
